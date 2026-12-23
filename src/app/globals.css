@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0a192f;
+  --color-paper: #e6edf3;
+  --color-muted: #93a4b8;
+  --color-line: #2a3d57;
+  --color-accent: #54d5bb;
+  --color-danger: #ff9d8a;
 }
 
+/* inline: these variables only exist on <body>, set by next/font */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@layer components {
+  .btn {
+    @apply cursor-pointer bg-accent px-4 py-2 font-medium text-ink transition-opacity hover:opacity-85 disabled:cursor-default disabled:opacity-50;
+  }
+  .btn-quiet {
+    @apply w-20 cursor-pointer border border-line text-sm hover:border-accent;
+  }
+  .link {
+    @apply text-accent underline underline-offset-4;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
