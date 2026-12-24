@@ -12,7 +12,7 @@ const CHAINS: Record<number, { name: string; explorer?: string; rpc: string }> =
 
 export const KERNEL_URL = process.env.NEXT_PUBLIC_KERNEL_URL ?? "";
 export const CONTRACT = process.env.NEXT_PUBLIC_BADGE_CONTRACT ?? "";
-export const CHAIN_ID = Number(process.env.NEXT_PUBLIC_CHAIN_ID ?? 84532);
+export const CHAIN_ID = Number(process.env.NEXT_PUBLIC_CHAIN_ID ?? 11155111);
 export const CHAIN = CHAINS[CHAIN_ID] ?? { name: `Chain ${CHAIN_ID}`, rpc: "" };
 
 const ABI = [
